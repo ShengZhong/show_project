@@ -1,162 +1,419 @@
 import React from 'react';
-import { Row, Col, Card, Statistic, Table, Progress } from 'antd';
-import { UserOutlined, ShoppingCartOutlined, DollarOutlined, FileTextOutlined } from '@ant-design/icons';
-import type { ColumnsType } from 'antd/es/table';
+import {
+  Card,
+  Row,
+  Col,
+  Statistic,
+  Progress,
+  List,
+  Avatar,
+  Tag,
+  Space,
+  Divider,
+  Typography
+} from 'antd';
+import {
+  UserOutlined,
+  CreditCardOutlined,
+  CheckCircleOutlined,
+  ClockCircleOutlined,
+  ExclamationCircleOutlined,
+  RiseOutlined,
+  DollarOutlined
+} from '@ant-design/icons';
 
-interface RecentActivity {
-  key: string;
-  time: string;
-  user: string;
-  action: string;
-  status: string;
-}
+const { Title } = Typography;
 
 const Dashboard: React.FC = () => {
-  const recentActivities: RecentActivity[] = [
+  // 模拟数据
+  const recentActivities = [
     {
-      key: '1',
-      time: '2024-01-15 14:30',
-      user: '胡桉翔',
-      action: '新增账号',
-      status: '成功'
+      id: 1,
+      title: 'Facebook开户申请已提交',
+      description: '申请ID: FB20250115001',
+      time: '2分钟前',
+      status: 'pending',
+      platform: 'Facebook'
     },
     {
-      key: '2',
-      time: '2024-01-15 13:45',
-      user: 'Tuấn',
-      action: '账号认领',
-      status: '成功'
+      id: 2,
+      title: 'Google账户审核通过',
+      description: '账户ID: GG20250115002',
+      time: '1小时前',
+      status: 'approved',
+      platform: 'Google'
     },
     {
-      key: '3',
-      time: '2024-01-15 12:20',
-      user: 'AYMANE AKIL',
-      action: '信息更新',
-      status: '成功'
+      id: 3,
+      title: 'TikTok开户申请被拒绝',
+      description: '申请ID: TT20250115003',
+      time: '3小时前',
+      status: 'rejected',
+      platform: 'TikTok'
+    },
+    {
+      id: 4,
+      title: 'Microsoft账户额度调整',
+      description: '新额度: $50,000',
+      time: '5小时前',
+      status: 'updated',
+      platform: 'Microsoft'
     }
   ];
 
-  const columns: ColumnsType<RecentActivity> = [
-    {
-      title: '时间',
-      dataIndex: 'time',
-      key: 'time',
-      width: 180,
-    },
-    {
-      title: '用户',
-      dataIndex: 'user',
-      key: 'user',
-      width: 120,
-    },
-    {
-      title: '操作',
-      dataIndex: 'action',
-      key: 'action',
-      width: 120,
-    },
-    {
-      title: '状态',
-      dataIndex: 'status',
-      key: 'status',
-      width: 100,
-      render: (status: string) => (
-        <span style={{ color: status === '成功' ? '#52c41a' : '#ff4d4f' }}>
-          {status}
-        </span>
-      ),
-    },
-  ];
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'pending': return 'processing';
+      case 'approved': return 'success';
+      case 'rejected': return 'error';
+      case 'updated': return 'default';
+      default: return 'default';
+    }
+  };
+
+  const getStatusText = (status: string) => {
+    switch (status) {
+      case 'pending': return '待处理';
+      case 'approved': return '已通过';
+      case 'rejected': return '已拒绝';
+      case 'updated': return '已更新';
+      default: return '未知';
+    }
+  };
+
+  const getPlatformIcon = (platform: string) => {
+    const iconMap: { [key: string]: React.ReactNode } = {
+      'Facebook': <div style={{ fontSize: '20px', color: '#1877f2' }}>📘</div>,
+      'Google': <div style={{ fontSize: '20px', color: '#ea4335' }}>🔍</div>,
+      'TikTok': <div style={{ fontSize: '20px', color: '#000000' }}>🎵</div>,
+      'Microsoft': <div style={{ fontSize: '20px', color: '#00a4ef' }}>🪟</div>,
+      'Snapchat': <div style={{ fontSize: '20px', color: '#fffc00' }}>👻</div>
+    };
+    return iconMap[platform] || <div>📱</div>;
+  };
 
   return (
-    <div>
-      <Row gutter={[16, 16]}>
-        <Col span={6}>
-          <Card>
+    <div style={{ padding: '24px' }}>
+      {/* 页面标题 */}
+      <div style={{ marginBottom: '24px' }}>
+        <h2>业务概览</h2>
+        <p style={{ color: '#666' }}>欢迎使用VisionLine管理平台，这里是您的业务数据概览</p>
+      </div>
+
+      {/* 统计卡片 */}
+      <Row gutter={[24, 24]} style={{ marginBottom: '24px' }}>
+        <Col xs={24} sm={12} lg={6}>
+          <Card style={{ borderRadius: '12px' }}>
             <Statistic
-              title="总用户数"
-              value={1128}
-              prefix={<UserOutlined />}
-              valueStyle={{ color: '#3f8600' }}
-            />
-          </Card>
-        </Col>
-        <Col span={6}>
-          <Card>
-            <Statistic
-              title="今日新增"
-              value={23}
-              prefix={<UserOutlined />}
+              title="总开户数"
+              value={1234}
+              prefix={<UserOutlined style={{ color: '#1890ff' }} />}
               valueStyle={{ color: '#1890ff' }}
             />
+            <Progress 
+              percent={75} 
+              showInfo={false} 
+              strokeColor="#1890ff"
+              style={{ marginTop: '8px' }}
+            />
           </Card>
         </Col>
-        <Col span={6}>
-          <Card>
+        <Col xs={24} sm={12} lg={6}>
+          <Card style={{ borderRadius: '12px' }}>
             <Statistic
-              title="待处理"
-              value={15}
-              prefix={<FileTextOutlined />}
+              title="待审核"
+              value={23}
+              prefix={<ClockCircleOutlined style={{ color: '#faad14' }} />}
               valueStyle={{ color: '#faad14' }}
             />
+            <Progress 
+              percent={23} 
+              showInfo={false} 
+              strokeColor="#faad14"
+              style={{ marginTop: '8px' }}
+            />
           </Card>
         </Col>
-        <Col span={6}>
-          <Card>
+        <Col xs={24} sm={12} lg={6}>
+          <Card style={{ borderRadius: '12px' }}>
             <Statistic
-              title="本月活跃"
-              value={89}
-              prefix={<ShoppingCartOutlined />}
+              title="已通过"
+              value={1156}
+              prefix={<CheckCircleOutlined style={{ color: '#52c41a' }} />}
+              valueStyle={{ color: '#52c41a' }}
+            />
+            <Progress 
+              percent={94} 
+              showInfo={false} 
+              strokeColor="#52c41a"
+              style={{ marginTop: '8px' }}
+            />
+          </Card>
+        </Col>
+        <Col xs={24} sm={12} lg={6}>
+          <Card style={{ borderRadius: '12px' }}>
+            <Statistic
+              title="总额度"
+              value={12.5}
+              prefix={<DollarOutlined style={{ color: '#722ed1' }} />}
+              suffix="M"
               valueStyle={{ color: '#722ed1' }}
             />
-          </Card>
-        </Col>
-      </Row>
-
-      <Row gutter={[16, 16]} style={{ marginTop: '16px' }}>
-        <Col span={12}>
-          <Card title="用户来源分布" style={{ height: 300 }}>
-            <div style={{ textAlign: 'center', padding: '20px 0' }}>
-              <Progress
-                type="circle"
-                percent={65}
-                format={(percent) => `${percent}%`}
-                strokeColor="#1890ff"
-              />
-              <div style={{ marginTop: '16px' }}>
-                <p>自助注册: 65%</p>
-                <p>内部开通: 35%</p>
-              </div>
-            </div>
-          </Card>
-        </Col>
-        <Col span={12}>
-          <Card title="财务状态分布" style={{ height: 300 }}>
-            <div style={{ textAlign: 'center', padding: '20px 0' }}>
-              <Progress
-                type="circle"
-                percent={78}
-                format={(percent) => `${percent}%`}
-                strokeColor="#52c41a"
-              />
-              <div style={{ marginTop: '16px' }}>
-                <p>钱包: 78%</p>
-                <p>未知: 22%</p>
-              </div>
-            </div>
-          </Card>
-        </Col>
-      </Row>
-
-      <Row style={{ marginTop: '16px' }}>
-        <Col span={24}>
-          <Card title="最近活动">
-            <Table
-              columns={columns}
-              dataSource={recentActivities}
-              pagination={false}
-              size="small"
+            <Progress 
+              percent={68} 
+              showInfo={false} 
+              strokeColor="#722ed1"
+              style={{ marginTop: '8px' }}
             />
+          </Card>
+        </Col>
+      </Row>
+
+      {/* 平台分布和最近活动 */}
+      <Row gutter={[24, 24]}>
+        <Col xs={24} lg={12}>
+          <Card
+            title="平台分布"
+            style={{ borderRadius: '12px', height: '400px' }}
+          >
+            <div style={{ padding: '20px 0' }}>
+              <div style={{ marginBottom: '20px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
+                  <span>Facebook</span>
+                  <span style={{ fontWeight: 'bold' }}>45%</span>
+                </div>
+                <Progress percent={45} strokeColor="#1877f2" showInfo={false} />
+              </div>
+              <div style={{ marginBottom: '20px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
+                  <span>Google</span>
+                  <span style={{ fontWeight: 'bold' }}>28%</span>
+                </div>
+                <Progress percent={28} strokeColor="#ea4335" showInfo={false} />
+              </div>
+              <div style={{ marginBottom: '20px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
+                  <span>TikTok</span>
+                  <span style={{ fontWeight: 'bold' }}>15%</span>
+                </div>
+                <Progress percent={15} strokeColor="#000000" showInfo={false} />
+              </div>
+              <div style={{ marginBottom: '20px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
+                  <span>Microsoft</span>
+                  <span style={{ fontWeight: 'bold' }}>8%</span>
+                </div>
+                <Progress percent={8} strokeColor="#00a4ef" showInfo={false} />
+              </div>
+              <div style={{ marginBottom: '20px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
+                  <span>Snapchat</span>
+                  <span style={{ fontWeight: 'bold' }}>4%</span>
+                </div>
+                <Progress percent={4} strokeColor="#fffc00" showInfo={false} />
+              </div>
+            </div>
+          </Card>
+        </Col>
+
+        <Col xs={24} lg={12}>
+          <Card
+            title="最近活动"
+            style={{ borderRadius: '12px', height: '400px' }}
+          >
+            <List
+              dataSource={recentActivities}
+              renderItem={(item) => (
+                <List.Item>
+                  <List.Item.Meta
+                    avatar={
+                      <Avatar style={{ backgroundColor: '#f0f0f0' }}>
+                        {getPlatformIcon(item.platform)}
+                      </Avatar>
+                    }
+                    title={
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span style={{ fontWeight: 'bold' }}>{item.title}</span>
+                        <Tag color={getStatusColor(item.status)}>
+                          {getStatusText(item.status)}
+                        </Tag>
+                      </div>
+                    }
+                    description={
+                      <div>
+                        <div>{item.description}</div>
+                        <p style={{ color: '#999', fontSize: '12px' }}>
+                          {item.time}
+                        </p>
+                      </div>
+                    }
+                  />
+                </List.Item>
+              )}
+              pagination={false}
+            />
+          </Card>
+        </Col>
+      </Row>
+
+      {/* 趋势图表区域 */}
+      <Row gutter={[24, 24]} style={{ marginTop: '24px' }}>
+        <Col span={24}>
+          <Card
+            title={
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <RiseOutlined style={{ color: '#1890ff' }} />
+                <span>开户趋势</span>
+              </div>
+            }
+            style={{ borderRadius: '12px' }}
+          >
+            <Row gutter={[24, 24]}>
+              <Col xs={24} lg={12}>
+                <div style={{ marginBottom: '20px' }}>
+                  <Title level={4}>月度开户统计</Title>
+                  <div style={{ 
+                    height: '200px', 
+                    display: 'flex', 
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    padding: '20px 0'
+                  }}>
+                    {[
+                      { month: '2024年10月', count: 45, color: '#1890ff' },
+                      { month: '2024年11月', count: 52, color: '#52c41a' },
+                      { month: '2024年12月', count: 38, color: '#faad14' },
+                      { month: '2025年1月', count: 28, color: '#f5222d' }
+                    ].map((item, index) => (
+                      <div key={index} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                        <div style={{ width: '100px', fontSize: '12px', color: '#666' }}>
+                          {item.month}
+                        </div>
+                        <div style={{ flex: 1, position: 'relative' }}>
+                          <div style={{
+                            height: '24px',
+                            backgroundColor: '#f0f0f0',
+                            borderRadius: '12px',
+                            position: 'relative',
+                            overflow: 'hidden'
+                          }}>
+                            <div style={{
+                              width: `${(item.count / 60) * 100}%`,
+                              height: '100%',
+                              backgroundColor: item.color,
+                              borderRadius: '12px',
+                              transition: 'width 0.3s ease'
+                            }} />
+                          </div>
+                        </div>
+                        <div style={{ 
+                          width: '40px', 
+                          textAlign: 'right', 
+                          fontSize: '14px', 
+                          fontWeight: 'bold',
+                          color: item.color
+                        }}>
+                          {item.count}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </Col>
+              
+              <Col xs={24} lg={12}>
+                <div style={{ marginBottom: '20px' }}>
+                  <Title level={4}>平台分布趋势</Title>
+                  <div style={{ 
+                    height: '200px', 
+                    display: 'flex', 
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    padding: '20px 0'
+                  }}>
+                    {[
+                      { platform: 'Facebook', current: 35, previous: 30, color: '#1877f2' },
+                      { platform: 'Google', current: 28, previous: 25, color: '#ea4335' },
+                      { platform: 'TikTok', current: 22, previous: 18, color: '#000000' },
+                      { platform: 'Microsoft', current: 15, previous: 12, color: '#00a4ef' }
+                    ].map((item, index) => (
+                      <div key={index} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                        <div style={{ width: '80px', fontSize: '12px', color: '#666' }}>
+                          {item.platform}
+                        </div>
+                        <div style={{ flex: 1, position: 'relative' }}>
+                          <div style={{
+                            height: '20px',
+                            backgroundColor: '#f0f0f0',
+                            borderRadius: '10px',
+                            position: 'relative',
+                            overflow: 'hidden'
+                          }}>
+                            <div style={{
+                              width: `${(item.current / 40) * 100}%`,
+                              height: '100%',
+                              backgroundColor: item.color,
+                              borderRadius: '10px',
+                              transition: 'width 0.3s ease'
+                            }} />
+                          </div>
+                        </div>
+                        <div style={{ 
+                          width: '60px', 
+                          textAlign: 'right', 
+                          fontSize: '12px'
+                        }}>
+                          <div style={{ color: item.color, fontWeight: 'bold' }}>
+                            {item.current}%
+                          </div>
+                          <div style={{ color: '#999', fontSize: '10px' }}>
+                            {item.current > item.previous ? '+' : ''}{item.current - item.previous}%
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </Col>
+            </Row>
+            
+            <Divider />
+            
+            <Row gutter={[24, 24]}>
+              <Col xs={24} lg={8}>
+                <Card size="small" style={{ textAlign: 'center' }}>
+                  <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#1890ff', marginBottom: '8px' }}>
+                    163
+                  </div>
+                  <div style={{ fontSize: '12px', color: '#666' }}>本月新增开户</div>
+                  <div style={{ fontSize: '10px', color: '#52c41a', marginTop: '4px' }}>
+                    ↑ 12.5% 较上月
+                  </div>
+                </Card>
+              </Col>
+              <Col xs={24} lg={8}>
+                <Card size="small" style={{ textAlign: 'center' }}>
+                  <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#52c41a', marginBottom: '8px' }}>
+                    2.3天
+                  </div>
+                  <div style={{ fontSize: '12px', color: '#666' }}>平均审核时长</div>
+                  <div style={{ fontSize: '10px', color: '#52c41a', marginTop: '4px' }}>
+                    ↓ 0.5天 较上月
+                  </div>
+                </Card>
+              </Col>
+              <Col xs={24} lg={8}>
+                <Card size="small" style={{ textAlign: 'center' }}>
+                  <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#faad14', marginBottom: '8px' }}>
+                    96.8%
+                  </div>
+                  <div style={{ fontSize: '12px', color: '#666' }}>开户成功率</div>
+                  <div style={{ fontSize: '10px', color: '#52c41a', marginTop: '4px' }}>
+                    ↑ 1.2% 较上月
+                  </div>
+                </Card>
+              </Col>
+            </Row>
           </Card>
         </Col>
       </Row>

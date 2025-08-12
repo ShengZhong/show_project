@@ -11,12 +11,16 @@ export default defineConfig({
       routes: [
         { path: '/', redirect: '/dashboard' },
         { path: '/dashboard', component: '@/pages/dashboard/index' },
-        { path: '/user/list', component: '@/pages/user/list/index' },
-        { path: '/sales', component: '@/pages/sales/index' },
-        { path: '/tiktok', component: '@/pages/tiktok/index' },
-        { path: '/microsoft', component: '@/pages/microsoft/index' },
-        { path: '/snapchat', component: '@/pages/snapchat/index' },
-        { path: '/media', component: '@/pages/media/index' },
+        { 
+          path: '/account', 
+          routes: [
+            { path: '/account/application', component: '@/pages/account/application/index' },
+            { path: '/account/records', component: '@/pages/account/records/index' },
+          ]
+        },
+        { path: '/quota', component: '@/pages/quota/index' },
+        { path: '/accounts', component: '@/pages/accounts/index' },
+        { path: '/enterprise', component: '@/pages/enterprise/index' },
       ],
     },
   ],
