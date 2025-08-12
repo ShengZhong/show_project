@@ -1,11 +1,20 @@
 import React, { useState } from 'react';
-import { Layout, Menu, Typography, Badge, Avatar } from 'antd';
-import { BellOutlined, UserOutlined } from '@ant-design/icons';
+import { Layout, Menu, Typography, Badge, Avatar, Button, Space, Tooltip } from 'antd';
+import { 
+  BellOutlined, 
+  UserOutlined, 
+  DashboardOutlined,
+  CreditCardOutlined,
+  UnorderedListOutlined,
+  SettingOutlined,
+  QuestionCircleOutlined,
+  MessageOutlined
+} from '@ant-design/icons';
 import { history, useLocation } from 'umi';
 import type { MenuProps } from 'antd';
 
 const { Header, Sider, Content } = Layout;
-const { Title } = Typography;
+const { Title, Text } = Typography;
 
 interface MenuItem {
   key: string;
@@ -14,96 +23,137 @@ interface MenuItem {
   children?: MenuItem[];
 }
 
+interface MainLayoutProps {
+  children: React.ReactNode;
+}
+
 const menuItems: MenuItem[] = [
   {
     key: '/dashboard',
-    label: '仪表盘',
+    label: '概览',
+    icon: <DashboardOutlined />,
   },
   {
-    key: '/user/list',
-    label: '基础数据',
+    key: '/account',
+    label: '开户管理',
+    icon: <CreditCardOutlined />,
     children: [
       {
-        key: '/user/list',
-        label: '用户列表',
+        key: '/account/application',
+        label: '开户申请',
+      },
+      {
+        key: '/account/records',
+        label: '开户记录',
       },
     ],
   },
   {
-    key: '/sales',
-    label: '销售管理',
+    key: '/quota',
+    label: '额度管理',
+    icon: <CreditCardOutlined />,
   },
   {
-    key: '/tiktok',
-    label: 'TikTok开户',
+    key: '/accounts',
+    label: '账户管理',
+    icon: <UnorderedListOutlined />,
   },
   {
-    key: '/microsoft',
-    label: 'Microsoft开户',
-  },
-  {
-    key: '/snapchat',
-    label: 'Snapchat开户',
-  },
-  {
-    key: '/media',
-    label: '媒体资产',
+    key: '/enterprise',
+    label: '企业管理',
+    icon: <SettingOutlined />,
   },
 ];
 
-const MainLayout: React.FC = ({ children }) => {
+const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const [collapsed, setCollapsed] = useState(false);
   const location = useLocation();
 
-  const handleMenuClick: MenuProps['onClick'] = ({ key }) => {
+  const handleMenuClick: MenuProps['onClick'] = ({ key }: { key: string }) => {
     history.push(key);
   };
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
       <Header style={{ 
-        background: '#001529', 
+        background: '#1e40af', 
         padding: '0 24px', 
         display: 'flex', 
         alignItems: 'center', 
-        justifyContent: 'space-between' 
+        justifyContent: 'space-between',
+        boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
       }}>
-        <Title level={3} style={{ color: 'white', margin: 0 }}>
-          中枢业务平台
-        </Title>
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <Badge count={5}>
-            <BellOutlined style={{ color: 'white', fontSize: '18px' }} />
-          </Badge>
-          <Avatar icon={<UserOutlined />} />
+          <Title level={3} style={{ color: 'white', margin: 0, fontWeight: 'bold' }}>
+            VisionLine
+          </Title>
+          <div style={{ 
+            background: 'rgba(255,255,255,0.1)', 
+            padding: '8px 16px', 
+            borderRadius: '20px',
+            color: 'white',
+            fontSize: '14px'
+          }}>
+            跑量Tips | 如遇掉包,可尝试Google PWA永久包 →
+          </div>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <Tooltip title="意见反馈">
+            <Button type="text" icon={<MessageOutlined />} style={{ color: 'white' }} />
+          </Tooltip>
+          <Tooltip title="帮助中心">
+            <Button type="text" icon={<QuestionCircleOutlined />} style={{ color: 'white' }} />
+          </Tooltip>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'white' }}>
+            <Text style={{ color: 'white', fontSize: '12px' }}>测试结算主体全称1126</Text>
+            <Text style={{ color: 'white', fontSize: '12px' }}>lizhen612@domob.cn</Text>
+          </div>
+          <Avatar size="large" style={{ backgroundColor: '#f56a00' }}>李</Avatar>
         </div>
       </Header>
       
       <Layout>
         <Sider 
-          width={200} 
+          width={240} 
           collapsible 
           collapsed={collapsed}
           onCollapse={setCollapsed}
-          style={{ background: '#001529' }}
+          style={{ 
+            background: 'white',
+            borderRight: '1px solid #f0f0f0',
+            boxShadow: '2px 0 8px rgba(0,0,0,0.1)'
+          }}
         >
+          <div style={{ 
+            padding: '24px 16px', 
+            borderBottom: '1px solid #f0f0f0',
+            textAlign: 'center'
+          }}>
+            <Title level={4} style={{ margin: 0, color: '#1e40af' }}>
+              VisionLine
+            </Title>
+          </div>
           <Menu
             mode="inline"
             selectedKeys={[location.pathname]}
-            style={{ height: '100%', borderRight: 0, background: '#001529' }}
+            style={{ 
+              height: 'calc(100% - 80px)', 
+              borderRight: 0, 
+              background: 'white'
+            }}
             items={menuItems}
             onClick={handleMenuClick}
-            theme="dark"
+            theme="light"
           />
         </Sider>
         
-        <Layout style={{ padding: '24px' }}>
+        <Layout style={{ background: '#f5f5f5' }}>
           <Content style={{ 
-            background: '#fff', 
-            padding: '24px', 
-            margin: 0, 
+            margin: '24px', 
             minHeight: 280,
-            borderRadius: '6px'
+            borderRadius: '8px',
+            background: 'white',
+            boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
           }}>
             {children}
           </Content>
